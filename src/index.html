@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest of Shadows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <!-- ========== HUD ========== -->
+  <div id="hud" class="hidden" aria-live="polite">
+    <div id="hud-top">
+      <div id="hud-level"><span class="roman">I</span><span class="lname">The Beginning</span></div>
+      <div id="hud-clock">
+        <span id="clock">19:30</span>
+        <div id="night-bar"><i></i><b></b></div>
+        <span class="clock-sub" id="clock-sub">until dawn</span>
+      </div>
+      <div id="hud-danger" class="calm">
+        <svg viewBox="0 0 64 34" aria-hidden="true">
+          <g id="eye-g">
+            <path class="lid" d="M3 17 Q32 -5 61 17 Q32 39 3 17Z"/>
+            <circle class="iris" cx="32" cy="17" r="8"/>
+            <circle class="pupil" cx="32" cy="17" r="3.2"/>
+          </g>
+          <path class="lash" d="M3 17 Q32 -5 61 17"/>
+        </svg>
+        <div class="danger-col"><span id="danger-label">Calm</span><div id="noise-meter" title="How much noise you are making"><i></i><em>Noise</em></div></div>
+        <div id="hud-score"><span>Score</span><b id="score">0</b></div>
+      </div>
+    </div>
+
+    <div id="boss" class="hidden"><div class="boss-name">The Hollow</div><div class="bar bossbar"><i></i></div></div>
+    <ul id="objectives"></ul>
+
+    <div id="tutorial" class="hidden"><div class="tut-step"></div><div class="tut-text"></div></div>
+    <div id="hint" class="hidden"></div>
+
+    <div id="crosshair"><i></i></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="toast"></div>
+    <div id="popups"></div>
+
+    <div id="hud-bl">
+      <div class="stat"><span class="lbl">Health</span><div class="bar health"><i></i></div></div>
+      <div class="stat"><span class="lbl">Mind</span><div class="bar mind"><i></i></div></div>
+      <div class="stat"><span class="lbl">Cabin</span><div class="bar house"><i></i></div></div>
+      <div class="stat stam-row"><span class="lbl">Breath</span><div class="bar stam"><i></i></div></div>
+    </div>
+
+    <div id="hud-br">
+      <div class="torch-row hidden">
+        <svg viewBox="0 0 20 30" aria-hidden="true"><rect x="8.5" y="11" width="3" height="18" rx="1.2" class="stick"/><path class="flame" d="M10 1 C12 5 15 6 14 10 C13.4 12.5 11.5 13 10 13 C8.5 13 6.6 12.5 6 10 C5.5 7 8 6 10 1Z"/></svg>
+        <div class="fuel-wrap"><span class="lbl">Torch</span><div class="bar torch"><i></i></div></div>
+        <span id="torch-sec">80s</span>
+      </div>
+      <div class="res">
+        <span class="res-item" title="Oil: press F at the bonfire with no wood to pour it"><svg viewBox="0 0 16 24" aria-hidden="true"><rect x="5.5" y="1" width="5" height="4" rx="1" fill="#6b4a2a"/><path d="M5 6h6l2 4v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10z" fill="#b8741e" stroke="#3a2008"/></svg><b id="oil-count">0</b><small>oil</small></span>
+        <span class="res-item" title="Salt: press G to pour a ring ghosts cannot cross"><svg viewBox="0 0 22 22" aria-hidden="true"><ellipse cx="11" cy="13" rx="8" ry="7" fill="#d9d2c2" stroke="#6a6458"/><path d="M8 6h6l-1 3H9z" fill="#b9b2a2"/></svg><b id="salt-count">0</b><small>salt</small></span>
+      </div>
+      <div class="wood">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><rect x="2" y="6" width="30" height="12" rx="6" class="log"/><ellipse cx="32" cy="12" rx="5" ry="6" class="end"/><ellipse cx="32" cy="12" rx="2.2" ry="2.8" class="ring"/></svg>
+        <span id="wood-count">0</span><span class="cap" id="wood-cap">/ 8</span>
+      </div>
+      <div class="fire">
+        <svg viewBox="0 0 24 30" aria-hidden="true"><path class="flame" d="M12 2 C14 9 21 11 20 19 C19 26 14 28 12 28 C10 28 4 26 4 19 C4 14 8 12 9 7 C10 10 11 11 12 12 C13 9 12 5 12 2Z"/></svg>
+        <div class="fuel-wrap"><span class="lbl">Bonfire</span><div class="bar fuel"><i></i></div></div>
+        <span id="fuel-pct">60%</span>
+      </div>
+    </div>
+
+    <div id="level-card" class="hidden"><div class="lc-num"></div><div class="lc-name"></div><div class="lc-intro"></div></div>
+    <div id="damage-flash"></div>
+  </div>
+  <div id="resume-hint" class="hidden">Click to capture the mouse</div>
+  <div id="reader" class="hidden"><div class="page"><div class="pg-kicker" id="note-kicker">Journal page</div><h3 id="note-title"></h3><p id="note-text"></p><div class="pg-foot">Press <kbd>E</kbd> to put it away</div></div></div>
+
+  <!-- ========== MAIN MENU ========== -->
+  <section id="menu" class="screen">
+    <div class="menu-inner">
+      <div class="title-block">
+        <div class="kicker">A survival horror in seven nights</div>
+        <h1>Forest<br><span>of</span> Shadows</h1>
+        <p class="tagline">Keep the fire alive. Keep your home standing. Don't look away.</p>
+      </div>
+      <nav class="menu-nav">
+        <button data-act="continue" id="btn-continue">Continue <small id="continue-sub"></small></button>
+        <button data-act="new">New game</button>
+        <button data-act="levels">Select night</button>
+        <button data-act="workbench">Workbench <small id="menu-embers"></small></button>
+        <button data-act="journal">Journal <small id="menu-notes"></small></button>
+        <button data-act="settings">Settings</button>
+        <button data-act="howto">How to survive</button>
+      </nav>
+    </div>
+    <footer class="menu-foot">Headphones recommended · Keyboard and mouse</footer>
+  </section>
+
+  <!-- ========== LEVEL SELECT ========== -->
+  <section id="levels" class="screen panel-screen hidden">
+    <div class="panel wide">
+      <header><button class="back" data-act="back">Back</button><h2>Select a night</h2></header>
+      <div class="level-grid" id="level-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========== WORKBENCH ========== -->
+  <section id="workbench" class="screen panel-screen hidden">
+    <div class="panel wide">
+      <header><button class="back" data-act="back">Back</button><h2>Workbench</h2><div class="embers-bal"><span>Embers</span><b id="wb-embers">0</b></div></header>
+      <p class="sub">Spend the embers you earn each night on tools and fortifications. Upgrades apply from the next night you start.</p>
+      <div class="up-grid" id="up-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========== JOURNAL ========== -->
+  <section id="journal" class="screen panel-screen hidden">
+    <div class="panel wide">
+      <header><button class="back" data-act="back">Back</button><h2>Journal</h2><div class="embers-bal"><span>Pages found</span><b id="jr-count">0 / 14</b></div></header>
+      <div class="journal" id="journal-list"></div>
+    </div>
+  </section>
+
+  <!-- ========== SETTINGS ========== -->
+  <section id="settings" class="screen panel-screen hidden">
+    <div class="panel">
+      <header><button class="back" data-act="back">Back</button><h2>Settings</h2></header>
+      <form id="settings-form" class="settings" onsubmit="return false">
+        <fieldset><legend>Controls</legend>
+          <label class="row"><span>Mouse sensitivity</span><input type="range" id="s-sensitivity" min="0.2" max="3" step="0.05"><output id="o-sensitivity"></output></label>
+          <label class="row"><span>Invert vertical look</span><input type="checkbox" id="s-invertY"></label>
+          <label class="row"><span>Field of view</span><input type="range" id="s-fov" min="60" max="95" step="1"><output id="o-fov"></output></label>
+        </fieldset>
+        <fieldset><legend>Game</legend>
+          <div class="row"><span>Difficulty</span>
+            <div class="seg" id="s-difficulty"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="nightmare">Nightmare</button></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>Display</legend>
+          <label class="row"><span>Brightness</span><input type="range" id="s-brightness" min="0.6" max="1.8" step="0.05"><output id="o-brightness"></output></label>
+          <div class="row"><span>Graphics quality</span>
+            <div class="seg" id="s-quality"><button type="button" data-v="low">Low</button><button type="button" data-v="medium">Medium</button><button type="button" data-v="high">High</button></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>Audio</legend>
+          <label class="row"><span>Master volume</span><input type="range" id="s-master" min="0" max="1" step="0.01"><output id="o-master"></output></label>
+          <label class="row"><span>Effects</span><input type="range" id="s-sfx" min="0" max="1" step="0.01"><output id="o-sfx"></output></label>
+          <label class="row"><span>Ambience</span><input type="range" id="s-ambience" min="0" max="1" step="0.01"><output id="o-ambience"></output></label>
+          <label class="row"><span>Music and tension</span><input type="range" id="s-music" min="0" max="1" step="0.01"><output id="o-music"></output></label>
+        </fieldset>
+        <div class="row danger-row"><span>Saved progress</span><button type="button" id="reset-progress" class="ghost-btn">Reset progress</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== HOW TO ========== -->
+  <section id="howto" class="screen panel-screen hidden">
+    <div class="panel wide">
+      <header><button class="back" data-act="back">Back</button><h2>How to survive</h2></header>
+      <div class="howto-grid">
+        <div class="howto-col">
+          <h3>Controls</h3>
+          <dl class="keys">
+            <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
+            <dt><kbd>Mouse</kbd></dt><dd>Look around</dd>
+            <dt><kbd>V</kbd></dt><dd>Switch first-person / third-person view</dd>
+            <dt><kbd>Left click</kbd></dt><dd>Swing the axe</dd>
+            <dt><kbd>E</kbd></dt><dd>Collect wood</dd>
+            <dt><kbd>F</kbd></dt><dd>Feed the bonfire (hold to add more)</dd>
+            <dt><kbd>T</kbd></dt><dd>Light a torch at the bonfire (1 log)</dd>
+            <dt><kbd>G</kbd></dt><dd>Pour a salt ring ghosts cannot cross</dd>
+            <dt><kbd>E</kbd> hold</dt><dd>Barricade the cabin door (2 logs) · tap to open, close, or hide under the bed</dd>
+            <dt><kbd>Shift</kbd></dt><dd>Sprint (loud: monsters hear you from far away)</dd>
+            <dt><kbd>C</kbd> hold</dt><dd>Crouch: slow, quiet and harder to spot</dd>
+            <dt><kbd>Space</kbd></dt><dd>Jump</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
+          </dl>
+          <h3>The rules of the forest</h3>
+          <ul class="rules">
+            <li>A tree falls <b>away from where you stand</b>. The arrow on the ground turns <span class="red">red</span> if it will hit your cabin.</li>
+            <li>A tree landing on you is instant death. A tree landing on a ghost drives it away.</li>
+            <li>The bonfire burns wood over time. As it weakens, the forest grows darker and the things in it grow bolder.</li>
+            <li>Inside the firelight you are safe. When the fire dies, so does that safety.</li>
+            <li>A torch keeps the cold dark off you and scares the crawling thing. Your axe can fight back too, but not against everything.</li>
+            <li>The forest plays tricks: watch for rotten trees that come down on their own.</li>
+            <li>The cabin is shelter. Close the door, barricade it, hide under the bed. Something may still try to get in.</li>
+            <li>Your mind breaks in the dark. Firelight, the lit cabin and glowing herbs restore it. Below half, not everything you see is real.</li>
+            <li>Collect oil (pour it on the fire), salt (a ring nothing can cross), herbs (healing) and journal pages that tell the story of Hollowmere.</li>
+            <li>The things in the forest <b>see and hear</b>. Light makes you visible, darkness and crouching hide you, and every step, axe blow and slammed door is a sound they will come to check. The eye in the corner tells you whether something is <b>searching</b> for you or <b>hunting</b> you; the noise bar shows how loud you are.</li>
+            <li>Survive until dawn with your objectives complete. Earn stars by keeping the cabin whole and the fire alive.</li>
+          </ul>
+        </div>
+        <div class="howto-col ghosts">
+          <h3>What hunts you</h3>
+          <article><h4>The Watcher</h4><p>Tall and still, with eyes that see far into the dark. It watches the clearing from the tree line. Once it has seen you it moves whenever you look away, and every time you look back it stands a little closer, in a different pose.</p></article>
+          <article><h4>The Night Stalker</h4><p>A crawling thing that wakes as the dark deepens and hears everything. It circles the edge of the light, follows you silently from the dark and strikes when you turn your back or have your hands full. It hammers at barred doors. Strong firelight burns it away.</p></article>
+          <article><h4>The Lurker</h4><p>Pale and patient. It hides behind trunks and darts between them only while unseen, drifting toward every sound. It throws sounds to turn your head and ambushes you in the dark when your back is turned.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PAUSE ========== -->
+  <section id="pause" class="screen panel-screen hidden">
+    <div class="panel narrow center">
+      <h2>Paused</h2>
+      <p class="sub" id="pause-sub"></p>
+      <nav class="stack-nav">
+        <button data-act="resume" class="primary">Resume</button>
+        <button data-act="restart">Restart night</button>
+        <button data-act="settings">Settings</button>
+        <button data-act="howto">How to survive</button>
+        <button data-act="quit">Quit to menu</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ========== GAME OVER ========== -->
+  <section id="gameover" class="screen panel-screen end-screen hidden">
+    <div class="panel narrow center">
+      <div class="end-kicker" id="go-kicker">Night I</div>
+      <h2 class="blood">You did not survive</h2>
+      <p class="cause" id="go-cause"></p>
+      <dl class="stats" id="go-stats"></dl>
+      <p class="embers" id="go-embers"></p>
+      <nav class="stack-nav row-nav">
+        <button data-act="checkpoint" class="primary hidden" id="btn-cp">Retry from checkpoint</button>
+        <button data-act="retry" id="btn-retry">Try again</button>
+        <button data-act="workbench">Workbench</button>
+        <button data-act="quit">Main menu</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ========== VICTORY ========== -->
+  <section id="victory" class="screen panel-screen end-screen dawn hidden">
+    <div class="panel narrow center">
+      <div class="end-kicker" id="v-kicker">Night I survived</div>
+      <h2 class="dawn-title">Dawn breaks</h2>
+      <div class="stars big" id="v-stars"></div>
+      <p class="starhint" id="v-starhint"></p>
+      <p class="cause" id="v-text"></p>
+      <dl class="stats" id="v-stats"></dl>
+      <p class="embers" id="v-embers"></p>
+      <nav class="stack-nav row-nav">
+        <button data-act="next" class="primary" id="btn-next">Next night</button>
+        <button data-act="workbench">Workbench</button>
+        <button data-act="retry">Replay</button>
+        <button data-act="quit">Main menu</button>
+      </nav>
+    </div>
+  </section>
+
+  <div id="loading">
+    <div class="ld-title">Forest <span>of</span> Shadows</div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-text">Growing the forest…</div>
+  </div>
+  <div id="fade"></div>
+</div>
+<script>//__JS__</script>
+</body>
+</html>

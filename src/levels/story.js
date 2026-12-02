@@ -1,0 +1,17 @@
+// The story of Hollowmere, told through pages found in the forest (two per night).
+export const NOTES = [
+  { id: 1, night: 1, title: 'A letter left on the table', text: 'If you are reading this, the cabin is yours now. Keep the woodpile high and the fire higher. The old folk of Hollowmere had a saying: <i>the dark is patient, but it is not brave.</i> It will not come where the light is strong.' },
+  { id: 2, night: 1, title: 'Woodcutter\'s notebook', text: 'Fell them away from the house. Always away. Old Bram lost his roof to a pine he was too proud to walk around. Stand where you would not want it to land, and it will not land there.' },
+  { id: 3, night: 2, title: 'Torn page, damp', text: 'The fire went out last night for only a minute. I felt it in my teeth first, then my fingers. The cold out here is not weather. It <i>wants</i> something.' },
+  { id: 4, night: 2, title: 'Village notice', text: 'BY ORDER OF THE ELDERS: on the Long Night every household keeps a flame until dawn. No exceptions. No one walks between the houses after the bell. Any fire found dark will be relit by the watchman.' },
+  { id: 5, night: 3, title: 'The watchman\'s log', text: 'Third night without sleep. I must keep my eyes on the treeline. When I look away, I am certain it moves. When I look back, it is closer, and it is standing differently, as if it has been somewhere.' },
+  { id: 6, night: 3, title: 'A child\'s drawing', text: 'Crayon on brown paper: a very tall man between the trees, no face, two white dots for eyes. Underneath, in careful letters: <i>THE WARDEN DOES NOT BLINK. SO WE CANT EITHER.</i>' },
+  { id: 7, night: 4, title: 'Hunter\'s journal', text: 'The hunting party went out past the light to find what was killing the goats. Four of us. I heard them crawling back to camp before dawn. Crawling. On all fours. I did not open the tent.' },
+  { id: 8, night: 4, title: 'Margin scribble', text: 'It hates the fire. It screamed when the torch touched it. An axe will make it run, for a while. Three good blows and it goes back into the ground for half the night.' },
+  { id: 9, night: 5, title: 'Mara\'s note', text: 'we are playing hide and seek for the long night. i found the best place behind the big tree. nobody will find me. if you hear me knocking it is not me. if you hear me laughing it is not me either.' },
+  { id: 10, night: 5, title: 'The mother\'s letter', text: 'Mara never came home after the Long Night. Sometimes I hear her giggle from the treeline. The priest says do not follow sounds in these woods. The sounds are bait. They come from where she is not.' },
+  { id: 11, night: 6, title: 'Elder\'s confession', text: 'We let the fires die on the last Long Night. We were tired. One hour, we thought. By dawn the village was empty but for the houses. The houses are still waiting for us.' },
+  { id: 12, night: 6, title: 'Salt and oil', text: 'Salt it cannot cross. Pour a ring and stand inside. Oil makes the fire roar. The herbs that glow by the roots will calm the mind when the forest starts to whisper back.' },
+  { id: 13, night: 7, title: 'The last page', text: 'It is not three things. It is one thing wearing three faces. The forest itself, crowned in branches. We called it the Hollow. On the blood moon it walks to the fire to smother it with its own hands.' },
+  { id: 14, night: 7, title: 'Written in charcoal', text: 'Only fire can wound the Hollow. Burn it with a torch and strike. Drop the tallest pine on its crown. Keep the flame until the sun. It cannot cross the dawn. Nothing out here can.' },
+];
